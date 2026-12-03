@@ -13,10 +13,10 @@ const senggigiImages: CarouselImage[] = [
 ];
 
 const bestSellers = [
-  { name: "Wagyu Beef Steak", image: "/cafe1 (1).jpg", price: "IDR 350k" },
-  { name: "Pan-Seared Salmon", image: "/cafe1 (2).jpg", price: "IDR 225k" },
-  { name: "Herb Roasted Chicken", image: "/cafe1 (3).jpg", price: "IDR 175k" },
-  { name: "Wild Mushroom Risotto", image: "/cafe1 (4).jpg", price: "IDR 145k" },
+  { name: "Tenderloin Steak", image: "/cafe1 (1).jpg", price: "IDR 175k" },
+  { name: "Grilled Fish Fillet", image: "/cafe1 (2).jpg", price: "IDR 150k" },
+  { name: "Ayam Taliwang", image: "/cafe1 (3).jpg", price: "IDR 85k" },
+  { name: "Fresh King Prawn", image: "/cafe1 (4).jpg", price: "IDR 350k" },
 ];
 
 export default function Place1() {

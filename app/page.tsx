@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { ImageMarquee } from "@/components/image-marquee";
+import { buttonVariants } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { Testimonials } from "@/components/testimonials";
 
@@ -31,15 +30,24 @@ export default function Home() {
               Two unique locations, two distinct culinary experiences. Discover the flavors that make Yessy special.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center animate-hero-reveal" style={{ animationDelay: "800ms" }}>
-              <Link 
+              <Link
                 href="/reservation"
-                className={buttonVariants({ size: "lg", className: "w-full sm:w-auto bg-camel hover:bg-brown text-white px-8 py-3 text-base min-h-[44px] transition-all duration-200 hover:shadow-[0_4px_20px_rgba(176,137,104,0.3)]" })}
+                className={buttonVariants({
+                  size: "lg",
+                  className:
+                    "press w-full sm:w-auto h-auto min-h-[48px] rounded-full bg-cream hover:bg-sand text-darkbrown hover:text-darkbrown font-semibold px-8 py-3 text-base tracking-wide cursor-pointer shadow-sm focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-darkbrown",
+                })}
               >
                 Reserve a Table
               </Link>
-              <Link 
-                href="/senggigi"
-                className={buttonVariants({ variant: "outline", size: "lg", className: "w-full sm:w-auto border-sand/50 text-brown hover:bg-brown/50 px-8 py-3 text-base min-h-[44px] transition-all duration-200" })}
+              <Link
+                href="#locations"
+                className={buttonVariants({
+                  variant: "ghost",
+                  size: "lg",
+                  className:
+                    "press w-full sm:w-auto h-auto min-h-[48px] rounded-full border border-sand/70 bg-darkbrown/55 hover:bg-brown text-cream hover:text-cream hover:border-cream font-semibold px-8 py-3 text-base tracking-wide cursor-pointer focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-darkbrown",
+                })}
               >
                 Explore Our Places
               </Link>
@@ -50,7 +58,7 @@ export default function Home() {
 
       {/* <ImageMarquee /> */}
 
-      <section className="py-12 sm:py-20 bg-background">
+      <section id="locations" className="scroll-mt-20 py-12 sm:py-20 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal animation="fade-up" className="text-center mb-10 sm:mb-14">
             <div className="inline-flex items-center gap-3 mb-4">
@@ -134,9 +142,13 @@ export default function Home() {
             <p className="text-sand/80 max-w-xl mx-auto mb-6 sm:mb-8 text-sm sm:text-base">
               Book your table today and experience the warmth of Yessy. We look forward to welcoming you.
             </p>
-            <Link 
+            <Link
               href="/reservation"
-              className={buttonVariants({ size: "lg", className: "bg-camel hover:bg-brown text-white px-8 sm:px-10 py-3 text-base min-h-[44px] transition-all duration-200 hover:shadow-[0_4px_20px_rgba(176,137,104,0.3)]" })}
+              className={buttonVariants({
+                size: "lg",
+                className:
+                  "press h-auto min-h-[48px] rounded-full bg-cream hover:bg-sand text-darkbrown hover:text-darkbrown font-semibold px-8 sm:px-10 py-3 text-base tracking-wide cursor-pointer shadow-sm focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-darkbrown",
+              })}
             >
               Make a Reservation
             </Link>

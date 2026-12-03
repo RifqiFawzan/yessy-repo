@@ -7,12 +7,13 @@ import { cn } from "@/lib/utils";
 
 export interface MenuItem {
   name: string;
-  description: string;
+  description?: string;
   price: string;
 }
 
 export interface MenuSection {
   category: string;
+  note?: string;
   items: MenuItem[];
 }
 
@@ -25,22 +26,30 @@ interface MenuFlipbookProps {
   backLabel: string;
   otherMenuHref: string;
   otherMenuLabel: string;
+  taxNote?: string;
 }
 
 function MenuPage({
   category,
+  note,
   items,
   pageNumber,
 }: {
   category: string;
+  note?: string;
   items: MenuItem[];
   pageNumber: number;
 }) {
   return (
     <div className="flipbook-page-inner">
-      <div className="page-header">
+      <div className="page-header flex-wrap">
         <span className="page-number">Page {pageNumber}</span>
         <h2 className="page-category">{category}</h2>
+        {note && (
+          <p className="w-full text-[11px] italic text-brown -mt-1">
+            {note}
+          </p>
+        )}
       </div>
       <div className="page-items">
         {items.map((item) => (
@@ -51,7 +60,9 @@ function MenuPage({
                 <div className="page-item-dots" aria-hidden="true" />
                 <span className="page-item-price">{item.price}</span>
               </div>
-              <p className="page-item-desc">{item.description}</p>
+              {item.description && (
+                <p className="page-item-desc">{item.description}</p>
+              )}
             </div>
           </div>
         ))}
@@ -69,11 +80,13 @@ export function MenuFlipbook({
   backLabel,
   otherMenuHref,
   otherMenuLabel,
+  taxNote,
 }: MenuFlipbookProps) {
   const { pages, categoryStartPages } = useMemo(() => {
     const result: {
       type: "cover" | "menu" | "backcover";
       category?: string;
+      note?: string;
       items?: MenuItem[];
       pageNumber?: number;
     }[] = [{ type: "cover" }];
@@ -86,6 +99,7 @@ export function MenuFlipbook({
         result.push({
           type: "menu",
           category: section.category,
+          note: section.note,
           items: section.items.slice(i, i + 6),
           pageNumber: pageNum++,
         });
@@ -275,12 +289,18 @@ export function MenuFlipbook({
                           <p className="text-sm text-sand tracking-widest uppercase font-semibold">
                             {backCoverLocation}
                           </p>
+                          {taxNote && (
+                            <p className="text-xs text-cream/90 mt-6 italic">
+                              {taxNote}
+                            </p>
+                          )}
                         </div>
                       </div>
                     ) : (
                       <div className="flex-1 min-h-[540px] bg-gradient-to-br from-[#fdf8f0] to-[#f5ebe0]">
                         <MenuPage
                           category={page.category!}
+                          note={page.note}
                           items={page.items!}
                           pageNumber={page.pageNumber!}
                         />
@@ -331,9 +351,14 @@ export function MenuFlipbook({
                 key={section.category}
                 className="bg-[#fbf6ec] rounded-2xl border border-sand p-6 shadow-sm"
               >
-                <h2 className="font-heading text-xl font-bold text-darkbrown pb-3 mb-4 border-b border-sand">
+                <h2 className={cn("font-heading text-xl font-bold text-darkbrown", section.note ? "pb-1" : "pb-3 mb-4 border-b border-sand")}>
                   {section.category}
                 </h2>
+                {section.note && (
+                  <p className="text-xs italic text-brown pb-3 mb-4 border-b border-sand">
+                    {section.note}
+                  </p>
+                )}
                 <ul className="space-y-4">
                   {section.items.map((item) => (
                     <li key={item.name}>
@@ -345,15 +370,23 @@ export function MenuFlipbook({
                           {item.price}
                         </span>
                       </div>
-                      <p className="text-brown text-xs sm:text-sm leading-relaxed">
-                        {item.description}
-                      </p>
+                      {item.description && (
+                        <p className="text-brown text-xs sm:text-sm leading-relaxed">
+                          {item.description}
+                        </p>
+                      )}
                     </li>
                   ))}
                 </ul>
               </section>
             ))}
           </div>
+        )}
+
+        {taxNote && (
+          <p className="mt-6 text-xs sm:text-sm text-brown italic text-center">
+            {taxNote}
+          </p>
         )}
 
         <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-8">

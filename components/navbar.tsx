@@ -91,24 +91,24 @@ export function Navbar() {
           {/* Book a Table, Contacts & Mobile Menu (Right) */}
           <div className="w-auto lg:w-1/3 flex justify-end items-center gap-2 sm:gap-3">
             <div className="flex items-center gap-1 sm:gap-2 mr-1 sm:mr-0">
-              <a 
-                href="mailto:contact@yessy.com" 
-                className="text-sand hover:text-white p-2 rounded-full transition-colors hover:bg-brown/50"
+              <a
+                href="mailto:Yessyrestaurantcompany@gmail.com"
+                className="text-sand hover:text-white min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full transition-colors hover:bg-brown/50"
                 aria-label="Email Us"
               >
-                <svg className="w-5 h-5 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect width="20" height="16" x="2" y="4" rx="2" />
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                 </svg>
               </a>
-              <a 
-                href="https://wa.me/1234567890" 
-                target="_blank" 
+              <a
+                href="https://wa.me/6282314110396"
+                target="_blank"
                 rel="noopener noreferrer"
-                className="text-sand hover:text-white p-2 rounded-full transition-colors hover:bg-brown/50"
-                aria-label="WhatsApp Us"
+                className="text-sand hover:text-white min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full transition-colors hover:bg-brown/50"
+                aria-label="WhatsApp Senggigi"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
                 <path d="M0 0h24v24H0z" fill="none" />
                 <g fill="none">
                   <g clipPath="url(#SVGXv8lpc2Y)">

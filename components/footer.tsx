@@ -45,8 +45,8 @@ export function Footer() {
             </p>
             <ul className="space-y-2 text-sm text-sand/80">
               <li>
-                <a href="mailto:info@yessy.com" className="hover:text-cream transition-colors">
-                  info@yessy.com
+                <a href="mailto:Yessyrestaurantcompany@gmail.com" className="hover:text-cream transition-colors break-all">
+                  Yessyrestaurantcompany@gmail.com
                 </a>
               </li>
               <li>

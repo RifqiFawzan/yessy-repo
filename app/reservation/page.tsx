@@ -170,7 +170,7 @@ Please let me know if this table can be reserved.
 
 Thank you!`;
 
-    return `mailto:info@yessy.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return `mailto:Yessyrestaurantcompany@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   const currentSlots = activePeriod === "all"
@@ -298,8 +298,11 @@ Thank you!`;
                           <p className="text-xs text-camel font-semibold mb-1 uppercase tracking-wide">
                             {place.vibe}
                           </p>
-                          <p className="text-xs text-brown/70 leading-relaxed font-light">
+                          <p className="text-xs text-brown/75 leading-relaxed font-light">
                             {place.address}
+                          </p>
+                          <p className="text-xs text-brown font-medium mt-2">
+                            WhatsApp: {place.displayPhone}
                           </p>
                         </button>
                       );
