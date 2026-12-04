@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { Suspense, useState, useMemo, useRef } from "react";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
-import { ScrollReveal } from "@/components/scroll-reveal";
+import { useSearchParams } from "next/navigation";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const places = [
@@ -69,12 +69,37 @@ const periodTabs: { id: "all" | ServicePeriod; label: string; timeRange: string 
   { id: "dinner", label: "Dinner", timeRange: "18:30 – 21:00" },
 ];
 
+function formatDate(value: string) {
+  if (!value) return value;
+  return new Date(value + "T00:00:00").toLocaleDateString("en-GB", {
+    weekday: "long",
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+}
+
+function ReservationFromQuery() {
+  const requested = useSearchParams().get("place");
+  const match = places.find((p) => p.id === requested);
+  const initialPlace = match?.id ?? "senggigi";
+  return <ReservationView key={initialPlace} initialPlace={initialPlace} />;
+}
+
 export default function Reservation() {
+  return (
+    <Suspense fallback={<ReservationView initialPlace="senggigi" />}>
+      <ReservationFromQuery />
+    </Suspense>
+  );
+}
+
+function ReservationView({ initialPlace }: { initialPlace: string }) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
-    place: "senggigi",
+    place: initialPlace,
     date: "",
     time: "",
     guests: "2",
@@ -84,6 +109,8 @@ export default function Reservation() {
   const [activePeriod, setActivePeriod] = useState<"all" | ServicePeriod>("all");
   const [submitted, setSubmitted] = useState(false);
   const [focusedField, setFocusedField] = useState<string | null>(null);
+  const [timeError, setTimeError] = useState(false);
+  const timeGroupRef = useRef<HTMLDivElement>(null);
 
   // Compute minimum selectable date (today in local time YYYY-MM-DD)
   const todayString = useMemo(() => {
@@ -101,6 +128,7 @@ export default function Reservation() {
   const handleSlotSelect = (time: string, period: ServicePeriod) => {
     setFormData({ ...formData, time });
     setActivePeriod(period);
+    setTimeError(false);
   };
 
   const handlePlaceSelect = (placeId: string) => {
@@ -110,7 +138,9 @@ export default function Reservation() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.time) {
-      alert("Please select a reservation time slot.");
+      setTimeError(true);
+      timeGroupRef.current?.focus({ preventScroll: true });
+      timeGroupRef.current?.scrollIntoView({ block: "center" });
       return;
     }
     setSubmitted(true);
@@ -119,14 +149,7 @@ export default function Reservation() {
   const selectedPlace = places.find((p) => p.id === formData.place);
 
   const generateWhatsAppMessage = () => {
-    const formattedDate = formData.date
-      ? new Date(formData.date + "T00:00:00").toLocaleDateString("en-GB", {
-          weekday: "long",
-          year: "numeric",
-          month: "short",
-          day: "numeric",
-        })
-      : formData.date;
+    const formattedDate = formatDate(formData.date);
 
     const msg = `Hello Yessy! I would like to request a table reservation:
 
@@ -155,7 +178,7 @@ Please confirm table availability. Thank you!`;
 I would like to request a table reservation with the following details:
 
 Location: ${selectedPlace?.name}
-Date: ${formData.date}
+Date: ${formatDate(formData.date)}
 Time: ${formData.time} WITA
 Guests: ${formData.guests}
 Seating Preference: ${formData.seatingPreference}
@@ -178,7 +201,7 @@ Thank you!`;
     : timeSlotConfig.filter((slot) => slot.period === activePeriod);
 
   return (
-    <div className="min-h-screen bg-[#f9f6f0]">
+    <div className="min-h-screen bg-background">
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 bg-darkbrown text-cream overflow-hidden">
         <Image
@@ -188,10 +211,12 @@ Thank you!`;
           className="object-cover opacity-20 animate-hero-bg"
           sizes="100vw"
           unoptimized={true}
+          loading="eager"
+          fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-darkbrown to-transparent" />
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-camel font-medium tracking-widest uppercase mb-3 text-xs sm:text-sm animate-hero-reveal">
+          <p className="text-sand font-medium tracking-widest uppercase mb-3 text-xs sm:text-sm animate-hero-reveal">
             Table Booking
           </p>
           <h1
@@ -215,38 +240,43 @@ Thank you!`;
           {submitted ? (
             <div className="bg-white p-10 sm:p-16 rounded-sm shadow-2xl shadow-darkbrown/5 border border-sand/30 text-center animate-scale-in">
               <div className="w-16 h-16 mx-auto mb-6 rounded-full border border-camel/40 bg-camel/10 flex items-center justify-center animate-scale-in delay-100">
-                <svg className="w-7 h-7 text-camel" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg aria-hidden="true" className="w-7 h-7 text-brown" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
               <h2 className="font-heading text-3xl font-light text-darkbrown mb-3 animate-fade-in delay-200">
                 Reservation Ready
               </h2>
-              <p className="text-brown/80 mb-6 max-w-md mx-auto text-sm sm:text-base leading-relaxed animate-fade-in delay-300">
+              <p role="status" className="text-brown mb-6 max-w-md mx-auto text-sm sm:text-base leading-relaxed animate-fade-in delay-300">
                 Details captured for <strong className="text-darkbrown">{selectedPlace?.name}</strong> on{" "}
-                <strong className="text-darkbrown">{formData.date}</strong> at{" "}
+                <strong className="text-darkbrown">{formatDate(formData.date)}</strong> at{" "}
                 <strong className="text-darkbrown">{formData.time} WITA</strong> ({formData.guests} Guests).
               </p>
-              <p className="text-xs text-brown/60 mb-8 max-w-sm mx-auto">
+              <p className="text-xs text-brown mb-8 max-w-sm mx-auto">
                 Tap below to send directly to our team via WhatsApp for instant confirmation.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in delay-400">
-                <a href={generateWhatsAppMessage()} target="_blank" rel="noopener noreferrer" className="sm:w-auto w-full">
-                  <Button size="lg" className="press bg-darkbrown hover:bg-black text-cream px-8 w-full sm:w-auto rounded-none tracking-widest text-xs uppercase h-12">
-                    Confirm via WhatsApp
-                  </Button>
+                <a
+                  href={generateWhatsAppMessage()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonVariants({ size: "lg", className: "press bg-darkbrown hover:bg-black text-cream px-8 w-full sm:w-auto rounded-full tracking-widest text-xs uppercase h-12" })}
+                >
+                  Confirm via WhatsApp
                 </a>
-                <a href={generateEmailLink()} className="sm:w-auto w-full">
-                  <Button size="lg" variant="outline" className="press border-darkbrown text-darkbrown hover:bg-darkbrown hover:text-cream px-8 w-full sm:w-auto rounded-none tracking-widest text-xs uppercase h-12">
-                    Confirm via Email
-                  </Button>
+                <a
+                  href={generateEmailLink()}
+                  className={buttonVariants({ size: "lg", variant: "outline", className: "press border-darkbrown text-darkbrown hover:bg-darkbrown hover:text-cream px-8 w-full sm:w-auto rounded-full tracking-widest text-xs uppercase h-12" })}
+                >
+                  Confirm via Email
                 </a>
               </div>
 
               <button
                 onClick={() => { setSubmitted(false); }}
-                className="press-subtle mt-10 text-camel hover:text-darkbrown text-xs uppercase tracking-widest transition-colors border-b border-transparent hover:border-darkbrown pb-1 animate-fade-in delay-500"
+                type="button"
+                className="press-subtle mt-10 min-h-[44px] text-brown hover:text-darkbrown text-xs uppercase tracking-widest transition-colors underline underline-offset-4 animate-fade-in delay-500"
               >
                 Edit or Make Another Reservation
               </button>
@@ -255,13 +285,12 @@ Thank you!`;
             <form onSubmit={handleSubmit} className="bg-white p-6 sm:p-12 lg:p-16 rounded-sm shadow-xl shadow-darkbrown/5 border border-sand/30 animate-fade-in">
               
               {/* 01. Location Selection */}
-              <ScrollReveal animation="fade-up">
                 <div className="mb-12">
                   <div className="border-b border-sand/30 pb-3 mb-6 flex items-baseline justify-between">
-                    <h3 className="font-heading text-xl text-darkbrown flex items-center gap-3">
-                      <span className="text-camel text-sm font-sans font-bold">01.</span> Select Location
-                    </h3>
-                    <span className="text-xs text-brown/60">Both branches in West Lombok</span>
+                    <h2 className="font-heading text-xl text-darkbrown flex items-center gap-3">
+                      <span className="text-brown text-sm font-sans font-bold">01.</span> Select Location
+                    </h2>
+                    <span className="text-xs text-brown">Both branches in West Lombok</span>
                   </div>
 
                   <div className="grid sm:grid-cols-2 gap-4">
@@ -272,6 +301,7 @@ Thank you!`;
                           key={place.id}
                           type="button"
                           onClick={() => handlePlaceSelect(place.id)}
+                          aria-pressed={selected}
                           className={cn(
                             "reservation-card relative text-left p-5 sm:p-6 border rounded-sm transition-all duration-200",
                             selected
@@ -280,12 +310,12 @@ Thank you!`;
                           )}
                         >
                           <div className="flex items-start justify-between mb-1.5">
-                            <h4 className={cn(
-                              "font-heading text-lg transition-colors duration-200",
+                            <span className={cn(
+                              "block font-heading text-lg transition-colors duration-200",
                               selected ? "text-darkbrown font-bold" : "text-brown"
                             )}>
                               {place.name}
-                            </h4>
+                            </span>
                             <span
                               className={cn(
                                 "size-3 rounded-full border transition-all duration-200 shrink-0 mt-1",
@@ -295,41 +325,39 @@ Thank you!`;
                               )}
                             />
                           </div>
-                          <p className="text-xs text-camel font-semibold mb-1 uppercase tracking-wide">
+                          <span className="block text-xs text-darkbrown font-semibold mb-1 uppercase tracking-wide">
                             {place.vibe}
-                          </p>
-                          <p className="text-xs text-brown/75 leading-relaxed font-light">
+                          </span>
+                          <span className="block text-xs text-brown leading-relaxed">
                             {place.address}
-                          </p>
-                          <p className="text-xs text-brown font-medium mt-2">
+                          </span>
+                          <span className="block text-xs text-brown font-medium mt-2">
                             WhatsApp: {place.displayPhone}
-                          </p>
+                          </span>
                         </button>
                       );
                     })}
                   </div>
                 </div>
-              </ScrollReveal>
 
               {/* 02. Date & Time Selection (Optimized Time System) */}
-              <ScrollReveal animation="fade-up" delay={80}>
                 <div className="mb-12">
                   <div className="border-b border-sand/30 pb-3 mb-6 flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-heading text-xl text-darkbrown flex items-center gap-3">
-                      <span className="text-camel text-sm font-sans font-bold">02.</span> Date & Service Hours
-                    </h3>
-                    <span className="text-xs text-brown/60">Open Daily: 11:00 AM – 9:00 PM WITA</span>
+                    <h2 className="font-heading text-xl text-darkbrown flex items-center gap-3">
+                      <span className="text-brown text-sm font-sans font-bold">02.</span> Date & Service Hours
+                    </h2>
+                    <span className="text-xs text-brown">Open Daily: 11:00 AM – 9:00 PM WITA</span>
                   </div>
 
                   <div className="space-y-6">
                     {/* Date Picker */}
                     <div>
                       <div className="flex items-center justify-between mb-2">
-                        <label htmlFor="date" className="block text-xs font-bold tracking-widest uppercase text-brown/80">
-                          Reservation Date <span className="text-camel">*</span>
+                        <label htmlFor="date" className="block text-xs font-bold tracking-widest uppercase text-brown">
+                          Reservation Date <span>*</span>
                         </label>
                         {formData.date && (
-                          <span className="text-xs text-camel font-medium">
+                          <span className="text-xs text-brown font-medium">
                             {new Date(formData.date + "T00:00:00").toLocaleDateString("en-GB", {
                               weekday: "short",
                               day: "numeric",
@@ -347,24 +375,36 @@ Thank you!`;
                         min={todayString}
                         value={formData.date}
                         onChange={handleChange}
-                        className="w-full bg-sand/10 border border-sand/50 rounded-sm px-4 py-3 text-darkbrown focus:outline-none focus:border-camel focus:bg-white transition-colors text-base font-light cursor-pointer"
+                        className="w-full bg-sand/10 border border-brown/70 rounded-sm px-4 py-3 text-darkbrown focus:border-brown focus:bg-white transition-colors text-base"
                       />
                     </div>
 
                     {/* Time Slot Service Periods Selector */}
-                    <div>
+                    <div
+                      ref={timeGroupRef}
+                      role="group"
+                      tabIndex={-1}
+                      aria-labelledby="time-label"
+                      aria-describedby={timeError ? "time-error" : undefined}
+                    >
                       <div className="flex items-center justify-between mb-3">
-                        <label className="block text-xs font-bold tracking-widest uppercase text-brown/80">
-                          Dining Period & Time Slot <span className="text-camel">*</span>
-                        </label>
+                        <p id="time-label" className="block text-xs font-bold tracking-widest uppercase text-brown">
+                          Dining Period & Time Slot <span>*</span>
+                        </p>
                         {formData.time ? (
                           <span className="text-xs bg-darkbrown text-cream px-2.5 py-0.5 rounded-full font-mono">
                             Selected: {formData.time} WITA
                           </span>
                         ) : (
-                          <span className="text-xs text-brown/50 italic">Please select one time</span>
+                          <span className="text-xs text-brown italic">Please select one time</span>
                         )}
                       </div>
+
+                      {timeError && (
+                        <p id="time-error" role="alert" className="mb-3 rounded-sm border border-destructive px-3 py-2 text-sm font-medium text-destructive">
+                          Select a time slot below to continue your reservation.
+                        </p>
+                      )}
 
                       {/* Period Tabs Filter */}
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 p-1.5 bg-sand/15 border border-sand/30 rounded-sm mb-4">
@@ -375,17 +415,18 @@ Thank you!`;
                               key={tab.id}
                               type="button"
                               onClick={() => setActivePeriod(tab.id)}
+                              aria-pressed={isTabActive}
                               className={cn(
                                 "py-2 px-2 sm:px-3 text-center rounded-sm transition-all duration-200 cursor-pointer",
                                 isTabActive
                                   ? "bg-white text-darkbrown font-semibold shadow-sm border border-sand/40"
-                                  : "text-brown/70 hover:text-darkbrown hover:bg-white/50"
+                                  : "text-brown hover:text-darkbrown hover:bg-white/50"
                               )}
                             >
                               <div className="text-xs sm:text-sm font-heading leading-tight truncate">
                                 {tab.label}
                               </div>
-                              <div className="text-[10px] sm:text-xs text-camel mt-0.5 font-sans">
+                              <div className="text-[10px] sm:text-xs text-brown mt-0.5 font-sans">
                                 {tab.timeRange}
                               </div>
                             </button>
@@ -402,6 +443,7 @@ Thank you!`;
                               key={slot.time}
                               type="button"
                               onClick={() => handleSlotSelect(slot.time, slot.period)}
+                              aria-pressed={isSelected}
                               className={cn(
                                 "press relative py-2.5 px-2 rounded-sm border text-center transition-all duration-150 cursor-pointer flex flex-col items-center justify-center min-h-[52px]",
                                 isSelected
@@ -418,7 +460,7 @@ Thank you!`;
                                     "text-[9px] uppercase tracking-wider font-semibold mt-1 px-1.5 py-0.2 rounded leading-tight",
                                     isSelected
                                       ? "text-sand bg-black/30"
-                                      : "text-camel bg-sand/20"
+                                      : "text-brown bg-sand/20"
                                   )}
                                 >
                                   {slot.highlight}
@@ -430,8 +472,8 @@ Thank you!`;
                       </div>
 
                       {/* Quick reminder banner */}
-                      <div className="mt-3.5 p-3 bg-sand/15 rounded-sm border border-sand/30 flex items-start gap-2.5 text-xs text-brown/80">
-                        <svg className="w-4 h-4 text-camel shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <div className="mt-3.5 p-3 bg-sand/15 rounded-sm border border-sand/30 flex items-start gap-2.5 text-xs text-brown">
+                        <svg aria-hidden="true" className="w-4 h-4 text-brown shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <circle cx="12" cy="12" r="10" strokeWidth="1.5" />
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M12 6v6l4 2" />
                         </svg>
@@ -442,26 +484,24 @@ Thank you!`;
                     </div>
                   </div>
                 </div>
-              </ScrollReveal>
 
               {/* 03. Guest Details & Seating Preferences */}
-              <ScrollReveal animation="fade-up" delay={80}>
                 <div className="mb-10">
                   <div className="border-b border-sand/30 pb-3 mb-6 flex items-baseline justify-between">
-                    <h3 className="font-heading text-xl text-darkbrown flex items-center gap-3">
-                      <span className="text-camel text-sm font-sans font-bold">03.</span> Guest Details
-                    </h3>
-                    <span className="text-xs text-brown/60">Table & contact info</span>
+                    <h2 className="font-heading text-xl text-darkbrown flex items-center gap-3">
+                      <span className="text-brown text-sm font-sans font-bold">03.</span> Guest Details
+                    </h2>
+                    <span className="text-xs text-brown">Table & contact info</span>
                   </div>
 
                   <div className="grid md:grid-cols-2 gap-x-8 gap-y-6">
                     {/* Name Input */}
                     <div className="relative">
                       <label htmlFor="name" className={cn(
-                        "absolute left-0 transition-all duration-200 pointer-events-none text-brown/60",
-                        (focusedField === 'name' || formData.name) ? "-top-4 text-xs font-bold tracking-widest uppercase text-camel" : "top-2 text-base font-light"
+                        "absolute left-0 transition-all duration-200 pointer-events-none text-brown",
+                        (focusedField === 'name' || formData.name) ? "-top-4 text-xs font-bold tracking-widest uppercase" : "top-2 text-base"
                       )}>
-                        Full Name <span className="text-camel">*</span>
+                        Full Name <span>*</span>
                       </label>
                       <input
                         type="text"
@@ -472,17 +512,17 @@ Thank you!`;
                         onChange={handleChange}
                         onFocus={() => setFocusedField('name')}
                         onBlur={() => setFocusedField(null)}
-                        className="w-full bg-transparent border-b border-brown/20 py-2 text-darkbrown focus:outline-none focus:border-camel transition-colors text-base"
+                        className="w-full bg-transparent border-b border-brown/70 py-2 text-darkbrown focus:border-darkbrown transition-colors text-base"
                       />
                     </div>
 
                     {/* Phone Input */}
                     <div className="relative">
                       <label htmlFor="phone" className={cn(
-                        "absolute left-0 transition-all duration-200 pointer-events-none text-brown/60",
-                        (focusedField === 'phone' || formData.phone) ? "-top-4 text-xs font-bold tracking-widest uppercase text-camel" : "top-2 text-base font-light"
+                        "absolute left-0 transition-all duration-200 pointer-events-none text-brown",
+                        (focusedField === 'phone' || formData.phone) ? "-top-4 text-xs font-bold tracking-widest uppercase" : "top-2 text-base"
                       )}>
-                        WhatsApp / Phone <span className="text-camel">*</span>
+                        WhatsApp / Phone <span>*</span>
                       </label>
                       <input
                         type="tel"
@@ -494,17 +534,17 @@ Thank you!`;
                         onChange={handleChange}
                         onFocus={() => setFocusedField('phone')}
                         onBlur={() => setFocusedField(null)}
-                        className="w-full bg-transparent border-b border-brown/20 py-2 text-darkbrown focus:outline-none focus:border-camel transition-colors text-base"
+                        className="w-full bg-transparent border-b border-brown/70 py-2 text-darkbrown focus:border-darkbrown transition-colors text-base"
                       />
                     </div>
 
                     {/* Email Input */}
                     <div className="relative">
                       <label htmlFor="email" className={cn(
-                        "absolute left-0 transition-all duration-200 pointer-events-none text-brown/60",
-                        (focusedField === 'email' || formData.email) ? "-top-4 text-xs font-bold tracking-widest uppercase text-camel" : "top-2 text-base font-light"
+                        "absolute left-0 transition-all duration-200 pointer-events-none text-brown",
+                        (focusedField === 'email' || formData.email) ? "-top-4 text-xs font-bold tracking-widest uppercase" : "top-2 text-base"
                       )}>
-                        Email Address <span className="text-camel">*</span>
+                        Email Address <span>*</span>
                       </label>
                       <input
                         type="email"
@@ -515,13 +555,13 @@ Thank you!`;
                         onChange={handleChange}
                         onFocus={() => setFocusedField('email')}
                         onBlur={() => setFocusedField(null)}
-                        className="w-full bg-transparent border-b border-brown/20 py-2 text-darkbrown focus:outline-none focus:border-camel transition-colors text-base"
+                        className="w-full bg-transparent border-b border-brown/70 py-2 text-darkbrown focus:border-darkbrown transition-colors text-base"
                       />
                     </div>
 
                     {/* Guests Select */}
                     <div className="relative">
-                      <label htmlFor="guests" className="absolute -top-4 left-0 text-xs font-bold tracking-widest uppercase text-camel pointer-events-none">
+                      <label htmlFor="guests" className="absolute -top-4 left-0 text-xs font-bold tracking-widest uppercase text-brown pointer-events-none">
                         Party Size
                       </label>
                       <select
@@ -529,7 +569,7 @@ Thank you!`;
                         name="guests"
                         value={formData.guests}
                         onChange={handleChange}
-                        className="w-full bg-transparent border-b border-brown/20 py-2 text-darkbrown focus:outline-none focus:border-camel transition-colors text-base appearance-none cursor-pointer"
+                        className="w-full bg-transparent border-b border-brown/70 py-2 text-darkbrown focus:border-darkbrown transition-colors text-base appearance-none"
                       >
                         {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20].map((n) => (
                           <option key={n} value={n}>
@@ -537,14 +577,14 @@ Thank you!`;
                           </option>
                         ))}
                       </select>
-                      <div className="absolute right-0 top-3 pointer-events-none text-brown/50">
+                      <div aria-hidden="true" className="absolute right-0 top-3 pointer-events-none text-brown">
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
                       </div>
                     </div>
 
                     {/* Seating Preference Select */}
                     <div className="relative">
-                      <label htmlFor="seatingPreference" className="absolute -top-4 left-0 text-xs font-bold tracking-widest uppercase text-camel pointer-events-none">
+                      <label htmlFor="seatingPreference" className="absolute -top-4 left-0 text-xs font-bold tracking-widest uppercase text-brown pointer-events-none">
                         Seating Area
                       </label>
                       <select
@@ -552,7 +592,7 @@ Thank you!`;
                         name="seatingPreference"
                         value={formData.seatingPreference}
                         onChange={handleChange}
-                        className="w-full bg-transparent border-b border-brown/20 py-2 text-darkbrown focus:outline-none focus:border-camel transition-colors text-base appearance-none cursor-pointer"
+                        className="w-full bg-transparent border-b border-brown/70 py-2 text-darkbrown focus:border-darkbrown transition-colors text-base appearance-none"
                       >
                         <option value="Standard Dining">Standard Dining (Any)</option>
                         <option value="Outdoor / Sea Breeze">Outdoor / Open Air</option>
@@ -560,7 +600,7 @@ Thank you!`;
                         <option value="Romantic / Sunset Table">Romantic / Sunset Table</option>
                         <option value="Family / Large Group Table">Family / Large Table</option>
                       </select>
-                      <div className="absolute right-0 top-3 pointer-events-none text-brown/50">
+                      <div aria-hidden="true" className="absolute right-0 top-3 pointer-events-none text-brown">
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
                       </div>
                     </div>
@@ -568,8 +608,8 @@ Thank you!`;
                     {/* Notes */}
                     <div className="relative">
                       <label htmlFor="notes" className={cn(
-                        "absolute left-0 transition-all duration-200 pointer-events-none text-brown/60",
-                        (focusedField === 'notes' || formData.notes) ? "-top-4 text-xs font-bold tracking-widest uppercase text-camel" : "top-2 text-base font-light"
+                        "absolute left-0 transition-all duration-200 pointer-events-none text-brown",
+                        (focusedField === 'notes' || formData.notes) ? "-top-4 text-xs font-bold tracking-widest uppercase" : "top-2 text-base"
                       )}>
                         Dietary / Special Requests (Optional)
                       </label>
@@ -581,20 +621,18 @@ Thank you!`;
                         onChange={handleChange}
                         onFocus={() => setFocusedField('notes')}
                         onBlur={() => setFocusedField(null)}
-                        className="w-full bg-transparent border-b border-brown/20 py-2 text-darkbrown focus:outline-none focus:border-camel transition-colors text-base"
+                        className="w-full bg-transparent border-b border-brown/70 py-2 text-darkbrown focus:border-darkbrown transition-colors text-base"
                       />
                     </div>
                   </div>
                 </div>
-              </ScrollReveal>
 
               {/* Submit Action */}
-              <ScrollReveal animation="fade-up" delay={100}>
                 <div className="pt-6 border-t border-sand/30 text-center">
                   <Button
                     type="submit"
                     size="lg"
-                    className="press bg-darkbrown hover:bg-black text-cream px-12 py-4 h-14 rounded-none text-sm tracking-widest uppercase hover:shadow-xl transition-all w-full sm:w-auto"
+                    className="press bg-darkbrown hover:bg-black text-cream px-12 py-4 h-14 rounded-full text-sm tracking-widest uppercase hover:shadow-xl transition-all w-full sm:w-auto"
                   >
                     Proceed to Table Confirmation
                     <svg
@@ -607,11 +645,10 @@ Thank you!`;
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 12h14M13 6l6 6-6 6" />
                     </svg>
                   </Button>
-                  <p className="mt-3.5 text-xs text-brown/65 font-light tracking-wide">
-                    Fast response confirmation via official WhatsApp for {selectedPlace?.name}.
+                  <p className="mt-3.5 text-xs text-brown tracking-wide">
+                    Confirmation is sent through the official WhatsApp of {selectedPlace?.name}.
                   </p>
                 </div>
-              </ScrollReveal>
             </form>
           )}
         </div>

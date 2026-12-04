@@ -6,7 +6,7 @@ import { AmbientCarousel } from "@/components/ambient-carousel";
 
 const bestSellers = [
   { name: "King Prawn", image: "/King Prawn.jpg", price: "IDR 350k" },
-  { name: "Grill Fish", image: "/Grill fish.jpg", price: "IDR k" },
+  { name: "Grill Fish", image: "/Grill fish.jpg", price: "From IDR 150k" },
   { name: "Grill Squid", image: "/Grill Squid.jpg", price: "IDR 350k" },
   { name: "Mix Seafood", image: "/MIXseafood.jpg", price: "IDR 550k" },
 ];
@@ -17,22 +17,17 @@ export default function TanjungBias() {
       <section className="bg-gradient-to-br from-brown via-darkbrown to-brown text-cream py-16 sm:py-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-brown via-darkbrown to-brown animate-hero-bg" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-camel font-medium tracking-widest uppercase mb-3 text-sm animate-hero-reveal" style={{ animationDelay: "200ms" }}>Coastal Dining Experience</p>
+          <p className="text-cream font-medium tracking-widest uppercase mb-3 text-sm animate-hero-reveal" style={{ animationDelay: "200ms" }}>Coastal Dining Experience</p>
           <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-4 animate-hero-reveal" style={{ animationDelay: "400ms" }}>Yessy Tanjung Bias</h1>
-          <p className="text-sand text-base sm:text-lg max-w-2xl mx-auto animate-hero-reveal" style={{ animationDelay: "600ms" }}>
+          <p className="text-cream text-base sm:text-lg max-w-2xl mx-auto animate-hero-reveal" style={{ animationDelay: "600ms" }}>
             Where the ocean breeze meets exquisite flavors. A coastal retreat offering fresh seafood and western cuisine with breathtaking views.
           </p>
-          <p className="text-sand text-base sm:text-lg mt-4">
-            This is our{" "}
-            <a
-              href="/menu-flipbook-2"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block font-bold text-cream underline decoration-camel/50 decoration-2 underline-offset-4 hover:decoration-camel hover:text-camel transition-all duration-200 ease-out"
-            >
-              Menu
-            </a>
-          </p>
+          <Link
+            href="/menu-flipbook-2"
+            className="press mt-6 inline-flex items-center min-h-[48px] px-8 rounded-full bg-cream hover:bg-sand text-darkbrown font-semibold"
+          >
+            View Tanjung Bias Menu
+          </Link>
         </div>
       </section>
 
@@ -72,7 +67,7 @@ export default function TanjungBias() {
       <section className="py-16 sm:py-20 bg-darkbrown text-cream">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal animation="fade-up" className="text-center mb-10 sm:mb-16">
-            <p className="text-camel text-sm tracking-widest uppercase mb-4">Our Dishes</p>
+            <p className="text-sand text-sm tracking-widest uppercase mb-4">Our Dishes</p>
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-white uppercase tracking-tight">
               Dishes That Keep<br />Guests Coming Back.
             </h2>
@@ -81,10 +76,10 @@ export default function TanjungBias() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {bestSellers.map((item, i) => (
               <ScrollReveal key={item.name} animation="fade-up" delay={i * 100}>
-                <div className="relative group rounded-none overflow-hidden aspect-[4/5] bg-brown border border-sand/20">
+                <Link href="/menu-flipbook-2" className="press-subtle block relative group rounded-none overflow-hidden aspect-[4/5] bg-brown border border-sand/20">
                   <Image
                     src={item.image}
-                    alt={item.name}
+                    alt=""
                     fill
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
@@ -100,22 +95,23 @@ export default function TanjungBias() {
                       <div className="flex items-end justify-between">
                         <span className="text-white font-semibold text-sm sm:text-base">{item.price}</span>
                         <div className="w-8 h-8 bg-cream flex items-center justify-center text-darkbrown transition-transform duration-500 group-hover:scale-110">
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 7L7 17M17 7H9M17 7v8" />
                           </svg>
+                          <span className="sr-only">View in menu</span>
                         </div>
                       </div>
                     </div>
                   </div>
-                </div>
+                </Link>
               </ScrollReveal>
             ))}
           </div>
 
           <ScrollReveal animation="scale-in" className="mt-12 sm:mt-16 text-center">
             <Link 
-              href="/reservation"
-              className={buttonVariants({ size: "lg", className: "bg-camel hover:bg-brown text-white px-8 sm:px-10 py-3 text-base min-h-[44px] transition-transform duration-150 ease-out hover:scale-[1.02] active:scale-[0.98]" })}
+              href="/reservation?place=tanjung-bias"
+              className={buttonVariants({ size: "lg", className: "press h-auto min-h-[48px] rounded-full bg-cream hover:bg-sand text-darkbrown font-semibold px-8 sm:px-10 py-3 text-base" })}
             >
               Reserve at Tanjung Bias
             </Link>
@@ -135,10 +131,10 @@ export default function TanjungBias() {
               <span className="block w-12 h-px bg-sand"></span>
             </div>
             <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-darkbrown mb-3">Visit Us</h2>
-            <p className="text-brown/70 max-w-lg mx-auto leading-relaxed text-sm sm:text-base mb-2">
+            <p className="text-brown max-w-lg mx-auto leading-relaxed text-sm sm:text-base mb-2">
               Tanjung Bias, Batu Layar, West Lombok, West Nusa Tenggara
             </p>
-            <p className="text-xs text-brown/60 uppercase tracking-widest font-semibold mb-3">
+            <p className="text-xs text-brown uppercase tracking-widest font-semibold mb-3">
               Open Daily: 11:00 AM – 9:00 PM WITA
             </p>
             <p className="text-sm font-medium text-darkbrown">
@@ -147,7 +143,7 @@ export default function TanjungBias() {
                 href="https://wa.me/6281230186226"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-camel hover:text-brown font-semibold underline underline-offset-4 transition-colors"
+                className="text-brown hover:text-darkbrown font-semibold underline underline-offset-4 transition-colors"
               >
                 +62 812-3018-6226
               </a>

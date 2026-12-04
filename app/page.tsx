@@ -15,7 +15,8 @@ export default function Home() {
           className="object-cover animate-hero-bg"
           sizes="100vw"
           unoptimized={true}
-          priority
+          loading="eager"
+          fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-br from-darkbrown via-brown/70 to-darkbrown opacity-85" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 md:py-32">
@@ -63,20 +64,20 @@ export default function Home() {
           <ScrollReveal animation="fade-up" className="text-center mb-10 sm:mb-14">
             <div className="inline-flex items-center gap-3 mb-4">
               <span className="block w-12 h-px bg-sand"></span>
-              <span className="text-camel text-sm tracking-widest uppercase">Locations</span>
+              <span className="text-brown text-sm font-bold tracking-widest uppercase">Locations</span>
               <span className="block w-12 h-px bg-sand"></span>
             </div>
             <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-darkbrown mb-4">
               Our Locations
             </h2>
-            <p className="text-brown/80 max-w-2xl mx-auto text-sm sm:text-base">
+            <p className="text-brown max-w-2xl mx-auto text-sm sm:text-base">
               Each Yessy location offers a unique atmosphere and menu crafted to delight your senses.
             </p>
           </ScrollReveal>
 
           <div className="grid sm:grid-cols-2 gap-6 sm:gap-8">
             <ScrollReveal animation="fade-left" delay={100}>
-              <Link href="/senggigi" className="block">
+              <Link href="/senggigi" className="block rounded-2xl">
                 <div className="group relative rounded-2xl overflow-hidden aspect-[4/3] bg-brown border border-sand/20 hover-lift">
                   <Image
                     src="/AMBIENT%20AND%20SPACE%20(17%20of%2084).jpg"
@@ -86,14 +87,14 @@ export default function Home() {
                     sizes="(max-width: 640px) 100vw, 50vw"
                     unoptimized={true}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-darkbrown/90 via-darkbrown/30 to-transparent transition-opacity duration-300 group-hover:opacity-90" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-darkbrown via-darkbrown/75 to-transparent" />
                   <div className="absolute inset-0 p-6 sm:p-8 flex flex-col justify-end">
-                    <span className="inline-block bg-camel/90 text-white text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full mb-3 w-fit">Fine Dining</span>
+                    <span className="inline-block bg-browntext-white text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full mb-3 w-fit">Fine Dining</span>
                     <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white mb-2">Yessy Senggigi</h3>
-                    <p className="text-sand/90 text-sm leading-relaxed max-w-sm mb-4">
+                    <p className="text-cream text-sm leading-relaxed max-w-sm mb-4">
                       A cozy fine-dining experience with contemporary cuisine using local ingredients.
                     </p>
-                    <div className="text-camel font-bold text-sm group-hover:text-white transition-colors">
+                    <div className="text-cream font-bold text-sm group-hover:text-white group-hover:underline underline-offset-4">
                       View Location &rarr;
                     </div>
                   </div>
@@ -102,7 +103,7 @@ export default function Home() {
             </ScrollReveal>
 
             <ScrollReveal animation="fade-right" delay={200}>
-              <Link href="/tanjung-bias" className="block">
+              <Link href="/tanjung-bias" className="block rounded-2xl">
                 <div className="group relative rounded-2xl overflow-hidden aspect-[4/3] bg-brown border border-sand/20 hover-lift">
                   <Image
                     src="/AMBIENT%20AND%20SPACE%20(14%20of%2084).jpg"
@@ -112,14 +113,14 @@ export default function Home() {
                     sizes="(max-width: 640px) 100vw, 50vw"
                     unoptimized={true}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-darkbrown/90 via-darkbrown/30 to-transparent transition-opacity duration-300 group-hover:opacity-90" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-darkbrown via-darkbrown/75 to-transparent" />
                   <div className="absolute inset-0 p-6 sm:p-8 flex flex-col justify-end">
-                    <span className="inline-block bg-darkbrown/90 text-cream text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full mb-3 w-fit border border-cream/20">Seafood</span>
+                    <span className="inline-block bg-darkbrown/90text-cream text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full mb-3 w-fit border border-cream/20">Seafood</span>
                     <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white mb-2">Yessy Tanjung Bias</h3>
-                    <p className="text-sand/90 text-sm leading-relaxed max-w-sm mb-4">
+                    <p className="text-cream text-sm leading-relaxed max-w-sm mb-4">
                       A coastal dining retreat with ocean breezes, fresh seafood, and breathtaking views.
                     </p>
-                    <div className="text-camel font-bold text-sm group-hover:text-white transition-colors">
+                    <div className="text-cream font-bold text-sm group-hover:text-white group-hover:underline underline-offset-4">
                       View Location &rarr;
                     </div>
                   </div>

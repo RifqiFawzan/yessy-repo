@@ -16,7 +16,7 @@ export function ScrollReveal({
   className,
   animation = "fade-up",
   delay = 0,
-  threshold = 0.1,
+  threshold = 0,
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -33,7 +33,8 @@ export function ScrollReveal({
           }
         });
       },
-      { threshold, rootMargin: "0px 0px -50px 0px" }
+      // Start the reveal just before the block enters, so fast scrolling never lands on a blank area.
+      { threshold, rootMargin: "0px 0px 120px 0px" }
     );
 
     observer.observe(element);

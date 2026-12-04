@@ -18,6 +18,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   const handleClose = () => {
     setIsClosing(true);
@@ -34,8 +35,18 @@ export function Navbar() {
         handleClose();
       }
     };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        handleClose();
+        toggleRef.current?.focus();
+      }
+    };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
   }, [mobileOpen]);
 
   useEffect(() => {
@@ -78,7 +89,7 @@ export function Navbar() {
                     "px-3 lg:px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ease-out whitespace-nowrap",
                     "hover:bg-brown/60 hover:text-white active:bg-brown/80 active:scale-[0.98]",
                     pathname === link.href
-                      ? "bg-camel text-white shadow-sm"
+                      ? "bg-brown text-white shadow-sm"
                       : "text-sand"
                   )}
                 >
@@ -90,7 +101,7 @@ export function Navbar() {
 
           {/* Book a Table, Contacts & Mobile Menu (Right) */}
           <div className="w-auto lg:w-1/3 flex justify-end items-center gap-2 sm:gap-3">
-            <div className="flex items-center gap-1 sm:gap-2 mr-1 sm:mr-0">
+            <div className="flex items-center gap-0 sm:gap-2">
               <a
                 href="mailto:Yessyrestaurantcompany@gmail.com"
                 className="text-sand hover:text-white min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full transition-colors hover:bg-brown/50"
@@ -129,18 +140,21 @@ export function Navbar() {
             </Link>
 
             <button
-              className="md:hidden bg-darkbrown/90 text-sand p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full transition-colors duration-150 hover:bg-brown/50 shadow-md border border-brown/30"
+              ref={toggleRef}
+              type="button"
+              className="md:hidden bg-darkbrown/90 text-sand px-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center gap-1.5 rounded-full transition-colors duration-150 hover:bg-brown/50 active:bg-brown/70 shadow-md border border-sand/60"
               onClick={() => mobileOpen ? handleClose() : setMobileOpen(true)}
-              aria-label="Toggle menu"
               aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
             >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 {mobileOpen ? (
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 ) : (
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
                 )}
               </svg>
+              <span className="text-sm font-semibold">{mobileOpen ? "Close" : "Menu"}</span>
             </button>
           </div>
         </div>
@@ -150,6 +164,7 @@ export function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3">
           <div
             ref={menuRef}
+            id="mobile-menu"
             className={cn(
               "md:hidden rounded-2xl border border-brown/30 bg-darkbrown/95 backdrop-blur-md shadow-xl overflow-hidden origin-top",
               isClosing ? "animate-slide-up" : "animate-slide-down"
@@ -165,7 +180,7 @@ export function Navbar() {
                     "block px-4 py-3 rounded-xl text-sm font-medium transition-colors duration-150",
                     "hover:bg-brown/50 hover:text-white active:bg-brown/70",
                     pathname === link.href
-                      ? "bg-camel text-white"
+                      ? "bg-brown text-white"
                       : "text-sand"
                   )}
                 >

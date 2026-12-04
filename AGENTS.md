@@ -39,8 +39,8 @@ app/
   page.tsx          # home page
   globals.css       # Tailwind import + shadcn theme + custom palette
   about/page.tsx    # about / story page
-  place1/page.tsx   # restaurant location 1 (fine dining menu)
-  place2/page.tsx   # restaurant location 2 (bistro / comfort food menu)
+  senggigi/page.tsx      # Senggigi branch page
+  tanjung-bias/page.tsx  # Tanjung Bias branch page
   reservation/page.tsx  # reservation page (client component — "use client")
 components/
   navbar.tsx        # sticky nav (client component, mobile hamburger)

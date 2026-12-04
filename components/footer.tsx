@@ -21,13 +21,13 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/place1" className="text-sand/80 hover:text-cream transition-colors duration-150 text-sm">
-                  Place 1
+                <Link href="/senggigi" className="text-sand/80 hover:text-cream transition-colors duration-150 text-sm">
+                  Yessy Senggigi
                 </Link>
               </li>
               <li>
-                <Link href="/place2" className="text-sand/80 hover:text-cream transition-colors duration-150 text-sm">
-                  Place 2
+                <Link href="/tanjung-bias" className="text-sand/80 hover:text-cream transition-colors duration-150 text-sm">
+                  Yessy Tanjung Bias
                 </Link>
               </li>
               <li>
@@ -40,7 +40,7 @@ export function Footer() {
 
           <div>
             <h4 className="font-heading text-lg font-semibold text-cream mb-4">Contact & Hours</h4>
-            <p className="text-xs text-sand/70 mb-3 tracking-wide">
+            <p className="text-xs text-sand/80 mb-3 tracking-wide">
               Open Daily: 11:00 AM – 9:00 PM WITA
             </p>
             <ul className="space-y-2 text-sm text-sand/80">
@@ -63,7 +63,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-brown/50 text-center text-sm text-sand/60">
+        <div className="mt-10 pt-6 border-t border-brown/50 text-center text-sm text-sand/80">
           <p>&copy; {new Date().getFullYear()} Yessy Restaurant. All rights reserved.</p>
         </div>
       </div>

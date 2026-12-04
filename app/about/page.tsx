@@ -5,7 +5,6 @@ import { ScrollReveal } from "@/components/scroll-reveal";
 const milestones = [
   { year: "2005", title: "Grand Opening", description: "Yessy Restaurant opened its doors for the first time in Senggigi, Lombok, serving fresh seafood and Western classics." },
   { year: "2019", title: "Second Location", description: "Expanded to a second location on Jl. Nelayan, bringing our signature dishes to a wider audience." },
-  { year: "2020", title: "Award Winning", description: "Recognized as one of the top dining experiences in Lombok by international food critics." },
   { year: "2025", title: "Modern Revamp", description: "Refreshed our menu and ambiance while staying true to the flavors that made us beloved." },
   { year: "Today", title: "Continuing Legacy", description: "Over 20 years of serving exceptional seafood and Western cuisine with warmth and passion." },
 ];
@@ -40,9 +39,9 @@ export default function About() {
       <section className="bg-gradient-to-br from-darkbrown via-brown to-darkbrown text-cream py-16 sm:py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-darkbrown via-brown to-darkbrown animate-hero-bg" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-camel font-medium tracking-widest uppercase mb-4 text-sm animate-hero-reveal" style={{ animationDelay: "200ms" }}>Since 2005</p>
+          <p className="text-cream font-medium tracking-widest uppercase mb-4 text-sm animate-hero-reveal" style={{ animationDelay: "200ms" }}>Since 2005</p>
           <h1 className="font-heading text-3xl sm:text-4xl md:text-6xl font-bold mb-6 animate-hero-reveal" style={{ animationDelay: "400ms" }}>Our Story</h1>
-          <p className="text-sand text-base sm:text-lg max-w-2xl mx-auto leading-relaxed animate-hero-reveal" style={{ animationDelay: "600ms" }}>
+          <p className="text-cream text-base sm:text-lg max-w-2xl mx-auto leading-relaxed animate-hero-reveal" style={{ animationDelay: "600ms" }}>
             Over two decades of passion, flavor, and unforgettable dining experiences on the island of Lombok.
           </p>
         </div>
@@ -58,7 +57,7 @@ export default function About() {
               </h2>
               <div className="space-y-4 text-darkbrown/90 leading-relaxed text-sm sm:text-base">
                 <p>
-                  Founded in 2005, Yessy Restaurant began as a small family dream — to bring the freshest seafood
+                  Founded in 2005, Yessy Restaurant began as a small family dream: to bring the freshest seafood
                   and the finest Western dishes to the beautiful island of Lombok. What started as a single location
                   in Senggigi has grown into two beloved restaurants, each with its own character.
                 </p>
@@ -86,14 +85,6 @@ export default function About() {
                       <p className="font-heading text-3xl sm:text-4xl font-bold text-brown">2</p>
                       <p className="text-darkbrown text-xs sm:text-sm font-medium mt-1">Locations</p>
                     </div>
-                    <div className="bg-[#fbf6ec] border border-sand rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition-shadow duration-300">
-                      <p className="font-heading text-3xl sm:text-4xl font-bold text-brown">100+</p>
-                      <p className="text-darkbrown text-xs sm:text-sm font-medium mt-1">Menu Items</p>
-                    </div>
-                    <div className="bg-[#fbf6ec] border border-sand rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition-shadow duration-300">
-                      <p className="font-heading text-3xl sm:text-4xl font-bold text-brown">50k+</p>
-                      <p className="text-darkbrown text-xs sm:text-sm font-medium mt-1">Happy Guests</p>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -105,7 +96,7 @@ export default function About() {
       <section className="py-12 sm:py-20 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal animation="fade-up" className="text-center mb-10 sm:mb-14">
-            <p className="text-camel font-medium tracking-widest uppercase mb-3 text-sm">Our Journey</p>
+            <p className="text-brown font-bold tracking-widest uppercase mb-3 text-sm">Our Journey</p>
             <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-darkbrown">Milestones</h2>
           </ScrollReveal>
 
@@ -119,11 +110,11 @@ export default function About() {
                     <div className="hidden md:block md:w-1/2"></div>
                     <div className="hidden md:flex w-4 h-4 bg-camel rounded-full border-4 border-white shadow shrink-0"></div>
                     <div className="md:w-1/2">
-                      <span className="inline-block bg-camel text-white text-xs font-bold px-3 py-1 rounded-full mb-2">
+                      <span className="inline-block bg-brown text-white text-xs font-bold px-3 py-1 rounded-full mb-2">
                         {item.year}
                       </span>
                       <h3 className="font-heading text-lg sm:text-xl font-bold text-darkbrown mb-1">{item.title}</h3>
-                      <p className="text-brown/70 text-sm leading-relaxed">{item.description}</p>
+                      <p className="text-brown text-sm leading-relaxed">{item.description}</p>
                     </div>
                     <div className="absolute left-2.5 sm:left-auto sm:top-1/2 sm:-translate-y-1/2 w-3 h-3 bg-camel rounded-full border-2 border-white shadow md:hidden"></div>
                   </div>
@@ -192,13 +183,13 @@ export default function About() {
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
               <Link 
                 href="/reservation"
-                className={buttonVariants({ size: "lg", className: "w-full sm:w-auto bg-camel hover:bg-brown text-white px-8 py-3 text-base min-h-[44px] transition-transform duration-150 ease-out hover:scale-[1.02] active:scale-[0.98]" })}
+                className={buttonVariants({ size: "lg", className: "press w-full sm:w-auto h-auto min-h-[48px] rounded-full bg-cream hover:bg-sand text-darkbrown font-semibold px-8 py-3 text-base" })}
               >
                 Make a Reservation
               </Link>
-              <Link 
-                href="/senggigi"
-                className={buttonVariants({ variant: "outline", size: "lg", className: "w-full sm:w-auto border-sand/50 text-brown hover:bg-brown/50 px-8 py-3 text-base min-h-[44px] transition-all duration-200" })}
+              <Link
+                href="/menu-flipbook"
+                className={buttonVariants({ variant: "ghost", size: "lg", className: "press w-full sm:w-auto h-auto min-h-[48px] rounded-full border border-sand/70 text-cream hover:bg-brown hover:text-cream hover:border-cream font-semibold px-8 py-3 text-base" })}
               >
                 View Our Menu
               </Link>

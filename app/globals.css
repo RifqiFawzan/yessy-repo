@@ -99,6 +99,31 @@
   html {
     @apply font-sans scroll-smooth;
   }
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="date"]:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Two-tone focus ring: dark outline reads on light surfaces, cream halo reads on dark ones.
+   Left unlayered so component utilities such as outline-none cannot remove it. */
+:focus-visible {
+  outline: 2px solid #3b2a22;
+  outline-offset: 0;
+  box-shadow: 0 0 0 4px #f3e9d7;
 }
 
 :root {
@@ -214,12 +239,7 @@
   .animate-page-exit,
   .animate-page-load,
   .animate-hero-reveal,
-  .animate-hero-bg,
-  .scroll-reveal-up,
-  .scroll-reveal-down,
-  .scroll-reveal-left,
-  .scroll-reveal-right,
-  .scroll-reveal-scale {
+  .animate-hero-bg {
     animation: none;
     opacity: 1;
     transform: none;
@@ -366,42 +386,46 @@ html {
   background-size: 260px 260px;
 }
 
-.scroll-reveal-up,
-.scroll-reveal-down,
-.scroll-reveal-left,
-.scroll-reveal-right,
-.scroll-reveal-scale {
-  opacity: 0;
-  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
-}
+/* Scroll reveal: a short, small entrance that marks a new section without delaying reading.
+   Content stays visible when scripting is off or reduced motion is requested. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .scroll-reveal-up,
+  .scroll-reveal-down,
+  .scroll-reveal-left,
+  .scroll-reveal-right,
+  .scroll-reveal-scale {
+    opacity: 0;
+    transition: opacity 350ms var(--ease-out), transform 350ms var(--ease-out);
+  }
 
-.scroll-reveal-up {
-  transform: translateY(30px);
-}
+  .scroll-reveal-up {
+    transform: translateY(12px);
+  }
 
-.scroll-reveal-down {
-  transform: translateY(-30px);
-}
+  .scroll-reveal-down {
+    transform: translateY(-12px);
+  }
 
-.scroll-reveal-left {
-  transform: translateX(-30px);
-}
+  .scroll-reveal-left {
+    transform: translateX(-12px);
+  }
 
-.scroll-reveal-right {
-  transform: translateX(30px);
-}
+  .scroll-reveal-right {
+    transform: translateX(12px);
+  }
 
-.scroll-reveal-scale {
-  transform: scale(0.95);
-}
+  .scroll-reveal-scale {
+    transform: scale(0.98);
+  }
 
-.scroll-reveal-up.revealed,
-.scroll-reveal-down.revealed,
-.scroll-reveal-left.revealed,
-.scroll-reveal-right.revealed,
-.scroll-reveal-scale.revealed {
-  opacity: 1;
-  transform: translate(0) scale(1);
+  .scroll-reveal-up.revealed,
+  .scroll-reveal-down.revealed,
+  .scroll-reveal-left.revealed,
+  .scroll-reveal-right.revealed,
+  .scroll-reveal-scale.revealed {
+    opacity: 1;
+    transform: translate(0) scale(1);
+  }
 }
 
 /* Flipbook menu card typography & paper layout */
